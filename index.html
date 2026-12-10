@@ -10,8 +10,8 @@
 <div class="inset"><div class="eyebrow"><span id="city"></span><span class="published">إعلان منشور</span></div><h1 id="title"></h1><div id="price"></div><span class="negotiable" id="negotiable"></span></div></section>
 <section class="card inset"><h2>مواصفات السيارة</h2><dl><div><dt>الموديل</dt><dd id="year"></dd></div><div><dt>المسافة المقطوعة</dt><dd id="mileage"></dd></div><div><dt>ناقل الحركة</dt><dd id="gear"></dd></div><div><dt>الوقود</dt><dd id="fuel"></dd></div></dl></section>
 <section class="card inset"><h2>وصف السيارة</h2><p id="description"></p></section>
-<div class="actions"><a class="action primary" id="openApp"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>فتح الإعلان في التطبيق</a><button class="action secondary" id="share">مشاركة الإعلان</button><button class="action secondary" id="copy">نسخ الرابط</button><a class="action primary" id="download" hidden>تحميل التطبيق</a></div>
-<div class="notice" id="downloadStatus">إذا لم يكن التطبيق مثبتاً، يمكنك الاطلاع على الإعلان هنا. رابط التحميل سيظهر عند نشر النسخة الرسمية.</div>
+<div class="actions"><a class="action primary" id="openApp"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>فتح الإعلان في التطبيق</a><button class="action secondary" id="share">مشاركة الإعلان</button><button class="action secondary" id="copy">نسخ الرابط</button><a class="action primary" id="download" href="download.html">تحميل التطبيق</a></div>
+<div class="notice" id="downloadStatus">إذا لم يكن التطبيق مثبتاً، يمكنك الاطلاع على الإعلان هنا أو زيارة صفحة التحميل.</div>
 <div class="notice">عاين السيارة وتحقق من مستندات الملكية قبل أي دفع. ترند المدن لا يضمن ملكية السيارة أو حالتها.</div></div>
 <div class="footer">ترند المدن • سوق السيارات في السودان</div></main>
 <script>
@@ -20,6 +20,7 @@ const downloadUrl="";
 const project="https://qoaaolcnooixigtaoans.supabase.co";
 const key="sb_publishable_AwcmXmJbljgGIpXLKLjoeA_2mTPn_3_";
 const id=new URLSearchParams(location.search).get("id")||"";
+if(!new URLSearchParams(location.search).has("id"))location.replace("download.html");
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const el=id=>document.getElementById(id);
 const put=(id,v)=>{el(id).textContent=String(v??"");};
